@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ramadan Prayer Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            width: 380px;
+        }
+        h1 { font-size: 1.8rem; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 15px;}
+        .highlight-name { color: #4dfba7; font-size: 2.5rem; font-weight: bold; display: block; margin: 10px 0; }
+        .countdown-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        .countdown-time { color: #ffda79; font-size: 1.8rem; font-weight: bold; }
+        .small-info { opacity: 0.7; font-size: 0.9rem; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>🌙 Prayer Scheduler</h1>
+        
+        <div style="margin-bottom: 20px;">System Time: <span id="clock">00:00</span></div>
+
+        <div>Next Prayer:</div>
+        <span id="prayer-name" class="highlight-name">---</span>
+
+        <div class="countdown-box">
+            <div>Time Remaining:</div>
+            <span id="countdown" class="countdown-time">0h 0m</span>
+        </div>
+
+        <div class="small-info">Index Position: <span id="index-num">0</span></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function updateUI() {
+            const data = getLivePrayerData();
+            document.getElementById('clock').innerText = data.currentTime;
+            document.getElementById('index-num').innerText = data.index;
+            document.getElementById('prayer-name').innerText = data.name;
+            document.getElementById('countdown').innerText = data.remaining;
+        }
+        setInterval(updateUI, 1000);
+        updateUI();
+    </script>
+</body>
+</html>

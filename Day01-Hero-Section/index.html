@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ramadan Hero Page</title>
+</head>
+<body>
+
+    <div id="hero-container"></div>
+
+    <script>
+        // Yahan hum apna "Magic Machine" (Function) likhenge
+        function renderRamadanHero(title, ctaText) {
+            // Agar koi title bhool jaye toh backup
+            const finalTitle = title || "Ramadan Mubarak";
+            const finalCTA = ctaText || "Join Us";
+
+            // HTML banana
+            return `<section style="text-align: center; padding: 50px; background-color: #1a2a6c; color: gold; border-radius: 15px;">
+                        <h1>${finalTitle}</h1>
+                        <button style="padding: 10px 20px; cursor: pointer; background: gold; border: none; font-weight: bold;">
+                            ${finalCTA}
+                        </button>
+                    </section>`;
+        }
+
+        // Ab is machine ko bolenge ke HTML bana kar screen par dikhao
+        const container = document.getElementById('hero-container');
+        container.innerHTML = renderRamadanHero("Ramadan Prompting Nights", "Join Now");
+    </script>
+
+</body>
+</html>
